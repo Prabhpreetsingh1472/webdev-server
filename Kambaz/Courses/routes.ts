@@ -1,4 +1,6 @@
 import CoursesDao from "./dao";
+import courseModel from "./model";
+import enrollmentModel from "../Enrollments/model";
 import EnrollmentsDao from "../Enrollments/dao";
 export default function CourseRoutes(app) {
   const dao = CoursesDao();
@@ -21,12 +23,19 @@ export default function CourseRoutes(app) {
       }
       userId = currentUser._id;
     }
-    const courses = await enrollmentsDao.findCoursesForUser(userId);
+    const courses = (await enrollmentsDao.findCoursesForUser(userId)).filter(Boolean);
+    if (req.params.userId === "current" && req.session["currentUser"].role === "FACULTY") {
+      const owned = await courseModel.find({ owner: userId });
+      const enrolled = await enrollmentModel.distinct("course", { user: userId });
+      const legacy = await courseModel.find({ _id: { $in: enrolled }, owner: null });
+      res.json([...owned, ...legacy]);
+      return;
+    }
     res.json(courses);
   };
   const createCourse = async (req, res) => {
-    const newCourse = await dao.createCourse(req.body);
     const currentUser = req.session["currentUser"];
+    const newCourse = await dao.createCourse({ ...req.body, owner: currentUser?._id });
     if (currentUser) {
       await enrollmentsDao.enrollUserInCourse(
         currentUser._id, newCourse._id);
