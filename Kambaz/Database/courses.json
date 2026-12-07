@@ -8,7 +8,7 @@
     "department": "D123",
     "credits": 4,
     "description": "This course provides an in-depth study of the fundamentals of rocket propulsion, including thermodynamics of the combustion chamber and nozzle. Students analyze solid, liquid, and hybrid rocket motors and apply propulsion theory to engine performance.",
-    "image": "/images/reactjs.jpg",
+    "image": "/images/redbox.jpg",
     "term": "Spring 2023"
   },
   {
@@ -20,7 +20,7 @@
     "department": "D123",
     "credits": 3,
     "description": "This course explores the principles of basketball including dribbling, driving, and shooting.",
-    "image": "/images/nodejs.jpg",
+    "image": "/images/redbox.jpg",
     "term": "Spring 2023"
   },
   {
@@ -32,7 +32,7 @@
     "department": "D123",
     "credits": 4,
     "description": "This course covers the principles of spacecraft design, including structures, propulsion, thermal control, and power systems. Students apply systems engineering methods to mission design, orbital mechanics, and payload integration for current and future space missions.",
-    "image": "/images/mongodb.jpg",
+    "image": "/images/redbox.jpg",
     "term": "Spring 2023"
   },
   {
@@ -44,7 +44,7 @@
     "department": "D123",
     "credits": 4,
     "description": "This course introduces the structure, properties, and reactions of organic compounds, with an emphasis on reaction mechanisms and synthesis.",
-    "image": "/images/reactjs.jpg",
+    "image": "/images/redbox.jpg",
     "term": "Spring 2023"
   }
 ]
